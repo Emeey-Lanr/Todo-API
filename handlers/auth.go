@@ -1,0 +1,38 @@
+package handlers
+
+import (
+	"gin-trial/models"
+
+	"github.com/gin-gonic/gin"
+)
+
+// we store user data a struct whose key is going to be user's username
+
+
+
+
+func Signup (c *gin.Context){ 
+
+	// check if the info passed from the middlware exist
+	 info, exist := c.Get("currentUserData"); 
+	if !exist {
+		c.AbortWithStatusJSON(404, gin.H{"message":"an error occured"})
+		return
+	}
+   
+	currentUserInfo := info.(models.User)//we to check the data type of the info
+ 
+// if a map is nil is still returns 0
+  if len(models.Data) == 0 {
+	models.Data = make(map[string]models.User)
+  }
+  
+// save the data to the global map, which serves as our db
+  models.Data[currentUserInfo.Username] = currentUserInfo
+
+
+// set cookies to be accessed by every route
+c.SetCookie(currentUserInfo.Username, currentUserInfo.Username, 3600, "/", "", false, true)
+c.JSON(200, gin.H{"message":"Registration successfull"})	
+
+}
