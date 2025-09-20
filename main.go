@@ -12,7 +12,8 @@ func main (){
   r := gin.Default()
   
   routes.AuthRoutes(r)
-  
+ todoGroup := r.Group("/todo")
+routes.Todo(todoGroup)
   
 
 // This has the server listening at 

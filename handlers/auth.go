@@ -66,6 +66,6 @@ func Authorisation (c *gin.Context){
 	}
  
  message :=	fmt.Sprintf("welcome %s", cookies)
-c.JSON(200, gin.H{"message":message})
+c.JSON(200, gin.H{"message":message, "userId": cookies})
 	
 }
