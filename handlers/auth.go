@@ -1,6 +1,7 @@
 package handlers
 
 import (
+	"fmt"
 	"gin-trial/models"
 
 	"github.com/gin-gonic/gin"
@@ -52,6 +53,19 @@ userDataValidation := userData.(models.User)
 c.SetCookie(userDataValidation.Username, userDataValidation.Username, 3600, "/", "", false, true)
 c.JSON(200, gin.H{"message":"Login Successfull"})
 
+}
 
-
+func Authorisation (c *gin.Context){
+	userId := c.Param("id")
+	
+	cookies, err := c.Cookie(userId)
+	
+	if err != nil{
+		c.AbortWithStatusJSON(404, err.Error())
+		return
+	}
+ 
+ message :=	fmt.Sprintf("welcome %s", cookies)
+c.JSON(200, gin.H{"message":message})
+	
 }
