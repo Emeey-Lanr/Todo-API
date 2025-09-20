@@ -36,3 +36,22 @@ c.SetCookie(currentUserInfo.Username, currentUserInfo.Username, 3600, "/", "", f
 c.JSON(200, gin.H{"message":"Registration successfull"})	
 
 }
+
+
+func Signin (c *gin.Context){
+	// if current user data doest exit we quit the func
+ userData, exist := c.Get("currentUserData")
+
+if !exist {
+	c.AbortWithStatusJSON(404, gin.H{"message":""})
+	return
+}
+// validate data type to access data
+userDataValidation := userData.(models.User)
+
+c.SetCookie(userDataValidation.Username, userDataValidation.Username, 3600, "/", "", false, true)
+c.JSON(200, gin.H{"message":"Login Successfull"})
+
+
+
+}
