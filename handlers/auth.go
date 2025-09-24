@@ -56,15 +56,19 @@ c.JSON(200, gin.H{"message":"Login Successfull"})
 }
 
 func Authorisation (c *gin.Context){
+	// get username from the url id
 	userId := c.Param("id")
 	
+	// find if the username exist in the cookie
 	cookies, err := c.Cookie(userId)
 	
+	// if it doesn't send them an error
 	if err != nil{
-		c.AbortWithStatusJSON(404, err.Error())
+		c.AbortWithStatusJSON(404, gin.H{"message":"Unauthorised access"})
 		return
 	}
  
+// send userid which is user's username
  message :=	fmt.Sprintf("welcome %s", cookies)
 c.JSON(200, gin.H{"message":message, "userId": cookies})
 	
