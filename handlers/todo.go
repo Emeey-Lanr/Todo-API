@@ -133,5 +133,28 @@ c.JSON(200, gin.H{"message":"deleted successfully"})
 
 
 func EditDone (c *gin.Context){
+	var editData models.EditData
+    var valId bool
+	if err := c.ShouldBindJSON(&editData); err != nil{
+		c.AbortWithStatusJSON(400, gin.H{"message":"Invalid data entry"})
+		return
+	}
 	
+	// check if user exist inside cookies
+	_, err := c.Cookie(editData.Username)
+	if err != nil{
+		c.AbortWithStatusJSON(400, gin.H{"message":"An error occured"})
+	}
+    
+	// validate the user id
+	helper.ValidId(&valId, editData.Username, strconv.Itoa(editData.Id))
+
+	if !valId {
+		c.AbortWithStatusJSON(404, gin.H{"message":"Invalid Data"})
+		return
+	} 
+	
+	models.AllUserTodos[editData.Id - 1].Finished = true
+	
+	c.JSON(200, gin.H{"message":"Edit done successfully", "data":models.AllUserTodos[editData.Id - 1]})
 }

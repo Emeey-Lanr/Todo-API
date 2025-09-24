@@ -17,5 +17,7 @@ type TodoTwo struct {
 var AllUserTodos []TodoTwo
 
 type EditData struct { 
-	Username string `json:"n"`
+	Username string `json:"username"`
+	Data bool `json:"data"`
+	Id int `json:"id"`
 }
