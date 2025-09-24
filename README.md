@@ -1,22 +1,21 @@
 This a dummy todo list API exprementing with GIN basics like middleware, routes, models, handlers, helper.
 
 http://localhost:8080/
-## AUTH
-# 1. CREATE AN ACCOUNT
+# AUTH
+## 1. CREATE AN ACCOUNT
 `Method: POST` 
-
 `Endpoint: /signup`
 
-Body
+### Body
 
 ```json 
-payload: {
+{
 "username":"Victor",
 "passkey":123456
 }
 ```
 
-Response
+### Response
 
 ```json
 {
@@ -24,21 +23,20 @@ Response
 }
 ```
 
-# 2 SIGNIN 
+## 2 SIGNIN 
 `Method: POST` 
-
 `Endpoint: /signup`
 
-Body 
+### Body 
 
 ```json 
-payload: {
+ {
 "username":"Victor",
 "passkey":123456
 }
 ```
 
-Response
+### Response
 
 ```json
 {
@@ -46,14 +44,14 @@ Response
 }
 ```
 
-## TODO
+# TODO
 
-# 1. CREATE TODO
+## 1. CREATE TODO
 
 `Method: POST`
 `Endpoint: /todo/create`
 
-Body
+### Body
 ```json
 {
     "userid":"Victor",
@@ -61,7 +59,7 @@ Body
 }
 ```
 
-Response
+### Response
 ```json 
 {
     "userid": "Victor",
